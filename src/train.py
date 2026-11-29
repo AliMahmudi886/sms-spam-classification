@@ -122,6 +122,8 @@ def write_report(results: dict[str, object]) -> None:
             "",
             "The fold mean and standard deviation show how scores varied across these five folds; they are not confidence intervals. Pooled out-of-fold metrics summarize predictions made on messages excluded from the corresponding fold's training data. After evaluation, the Logistic Regression pipeline was fit on all unique messages for the local demo. The corpus is historical, English-only, and labeled spam/ham rather than verified scam/fraud. Cross-validation on this corpus does not establish performance on newer messages, other languages, or real-world deployment.",
             "",
+            "See the [supplementary error analysis by message length](LENGTH_ERRORS.md).",
+            "",
             "## References",
             "",
             "Almeida, T. & Hidalgo, J. (2011). *SMS Spam Collection* [Dataset]. UCI Machine Learning Repository. <https://doi.org/10.24432/C5CC84>.",

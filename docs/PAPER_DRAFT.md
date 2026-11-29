@@ -68,6 +68,10 @@ Logistic Regression had the highest pooled out-of-fold spam F1 among these three
 
 The complete fold metrics and confusion matrices are available in [RESULTS.md](../reports/RESULTS.md) and can be regenerated using [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 
+### 4.1 Error analysis by message length
+
+Using the same five held-out folds, we grouped Logistic Regression predictions by the original text length in Unicode code points. Spam recall was 29.8% (14/47) for messages up to 80 code points, 70.3% (389/553) for messages with 81–160, and 73.6% (39/53) for messages with 161 or more. The middle band accounted for 164 of the 211 missed spam messages. Recall in the long band ranged from 37.5% to 92.9% across folds, indicating substantial variation in this sample. These descriptive comparisons may reflect differences in message vocabulary and source. [Supplementary results and reproduction command](../reports/LENGTH_ERRORS.md)
+
 ## 5. Discussion
 
 Within this corpus and fixed protocol, Logistic Regression produced a higher pooled spam F1 and recall than the rule baseline and Multinomial Naive Bayes. Naive Bayes produced no false positives in the pooled folds but had lower spam recall. These are differences among the three methods in this experiment; they do not establish that one method is generally superior.
