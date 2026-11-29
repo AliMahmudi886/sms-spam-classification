@@ -1,9 +1,11 @@
-"""Report out-of-fold Logistic Regression errors by natural SMS text length."""
+"""Report classification errors by natural SMS text length."""
+
+import argparse
 
 from sklearn.base import clone
 from sklearn.model_selection import StratifiedKFold
 
-from src.pipeline import load_messages, make_models
+from src.pipeline import load_messages, make_models, rule_baseline_predict
 from src.train import N_SPLITS, RANDOM_STATE
 
 
@@ -18,16 +20,24 @@ def counts(rows):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", choices=("logistic", "naive-bayes", "rules"), default="logistic")
+    args = parser.parse_args()
     data, _ = load_messages()
     data["length"] = data.text.str.len()
     data["prediction"] = ""
     data["fold"] = 0
-    model = make_models()["Logistic Regression"]
+    model_name = "Multinomial Naive Bayes" if args.model == "naive-bayes" else "Logistic Regression"
+    model = None if args.model == "rules" else make_models()[model_name]
     splitter = StratifiedKFold(n_splits=N_SPLITS, shuffle=True, random_state=RANDOM_STATE)
     for fold, (train_idx, valid_idx) in enumerate(splitter.split(data.text, data.label), 1):
         train, valid = data.iloc[train_idx], data.iloc[valid_idx]
-        fitted = clone(model).fit(train.text, train.label)
-        data.loc[valid.index, "prediction"] = fitted.predict(valid.text)
+        if model is None:
+            predictions = rule_baseline_predict(valid.text)
+        else:
+            fitted = clone(model).fit(train.text, train.label)
+            predictions = fitted.predict(valid.text)
+        data.loc[valid.index, "prediction"] = predictions
         data.loc[valid.index, "fold"] = fold
 
     print("Overall (TN, FP, FN, TP):", counts(data))

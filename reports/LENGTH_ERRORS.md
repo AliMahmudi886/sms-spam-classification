@@ -1,4 +1,20 @@
-### Supplementary error analysis by message length
+# Supplementary error analysis by message length
+
+## Comparison across methods
+
+All methods used the same validation messages and length bands. Naive Bayes was refit in each training fold. The fixed rules were applied directly to each validation fold.
+
+| Method | Short spam recall | Medium spam recall | Long spam recall | False positives (short / medium / long) |
+|---|---:|---:|---:|---:|
+| Fixed rules | 9/47 (19.1%) | 345/553 (62.4%) | 32/53 (60.4%) | 53 / 44 / 12 |
+| Multinomial Naive Bayes | 7/47 (14.9%) | 295/553 (53.3%) | 36/53 (67.9%) | 0 / 0 / 0 |
+| Logistic Regression | 14/47 (29.8%) | 389/553 (70.3%) | 39/53 (73.6%) | 1 / 0 / 0 |
+
+All three methods had their lowest pooled spam recall in the short band. Across folds, short-message spam recall ranged from 11.1% to 25.0% for fixed rules and 8.3% to 22.2% for Naive Bayes. The short band contains 47 spam messages.
+
+Reproduce the baseline rows with `python -m scripts.audit_length_errors --model rules` and `python -m scripts.audit_length_errors --model naive-bayes`.
+
+## Logistic Regression detail
 
 The Logistic Regression pipeline was refit within each of the original five stratified folds (seed 42). Predictions were pooled for messages held out from their respective training folds. Length is measured on the original message text in Unicode code points, including spaces and punctuation. The descriptive bands were fixed before inspecting subgroup predictions. Reproduce this analysis from the repository root with `python -m scripts.audit_length_errors` after setting up the documented environment and dataset.
 
