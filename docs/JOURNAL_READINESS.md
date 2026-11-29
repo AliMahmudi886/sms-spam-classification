@@ -2,11 +2,9 @@
 
 **Review date:** 2026-11-23
 
-## Adjacent SMS directions checked (2026-11-22)
-
 ## Current progress assessment
 
-The manuscript is approximately **70% complete as a draft**, up from the earlier 60% estimate. The main evaluation and reproducible subgroup analyses are written. The latest short-message analysis documents how combining existing predictions changes recall and false positives. Remaining draft work includes integrating that trade-off into the discussion and final editorial review. **Journal readiness remains approximately 20%** because a distinct contribution and independent validation remain open. These percentages are editorial milestone estimates. [Measured results](../reports/LENGTH_ERRORS.md)
+The manuscript is approximately **70% complete as a draft**, up from the earlier 60% estimate. The main evaluation and reproducible subgroup analyses are written. The discussion now documents the trade-off between recall and false positives when combining existing predictions for short messages. Final editorial review remains open. **Journal readiness remains approximately 20%** because a distinct contribution and independent validation remain open. These percentages are editorial milestone estimates. [Measured results](../reports/LENGTH_ERRORS.md)
 
 ## Earlier SMS direction checks
 

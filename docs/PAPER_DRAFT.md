@@ -78,6 +78,8 @@ The three methods jointly missed 26 of the 47 short spam messages (55.3%). Eithe
 
 ## 5. Discussion
 
+For short messages, flagging a message when any of the three methods predicted spam increased recall from 29.8% (14/47) to 44.7% (21/47). False positives increased from 1 to 54 among 3,143 ham messages, and precision fell from 93.3% to 28.0%. The seven additional detections came with 53 additional false alarms. This exploratory comparison was prompted by the observed overlap and reused the same validation predictions, so its estimates apply to this corpus and require independent validation. [Supplementary results](../reports/LENGTH_ERRORS.md#shared-errors-on-short-spam)
+
 Within this corpus and fixed protocol, Logistic Regression produced a higher pooled spam F1 and recall than the rule baseline and Multinomial Naive Bayes. Naive Bayes produced no false positives in the pooled folds but had lower spam recall. These are differences among the three methods in this experiment; they do not establish that one method is generally superior.
 
 The pooled results and fold variation answer the stated within-corpus question. They do not show performance on a separate population, a later time period, another language, or verified fraud. All messages contributed to one validation fold, and the final application model was then fit on the complete deduplicated corpus. No independent external evaluation or inferential statistical test was performed.
