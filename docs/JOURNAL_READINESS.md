@@ -4,6 +4,12 @@
 
 ## Adjacent SMS directions checked (2026-11-22)
 
+## Current progress assessment
+
+The manuscript is approximately **70% complete as a draft**, up from the earlier 60% estimate. The main evaluation and reproducible subgroup analyses are written. The latest short-message analysis documents how combining existing predictions changes recall and false positives. Remaining draft work includes integrating that trade-off into the discussion and final editorial review. **Journal readiness remains approximately 20%** because a distinct contribution and independent validation remain open. These percentages are editorial milestone estimates. [Measured results](../reports/LENGTH_ERRORS.md)
+
+## Earlier SMS direction checks
+
 | Direction | Verified primary-source evidence | Implication |
 |---|---|---|
 | Prompt injection and inserted-text length in SMS classifiers | *UniGuardian* evaluates prompt-trigger defenses on an SMS Spam test split; Asif's 2026 preprint compares traditional and instruction-following text classifiers under prompt injection on the SMS Spam Collection. SmishX identifies short SMS length as a detection challenge, while the 2026 IJIS study evaluates SMS LLM robustness to drift and surface-form evasion. None of the inspected methods reports a GSM-7 septet-level injection/label-flip analysis. [UniGuardian](https://aclanthology.org/2026.findings-aacl.119/) · [Asif preprint](https://doi.org/10.5281/zenodo.21939849) · [SmishX, USENIX](https://www.usenix.org/system/files/soups2025_full-proceedings-interior.pdf) · [IJIS paper](https://link.springer.com/article/10.1007/s10207-026-01283-5) · [search log](TOPIC_SCREENING_PROTOCOL.md) | Generic SMS prompt-injection evaluation and SMS LLM evasion research are already covered. The narrower GSM-7 inserted-length question remains unverified as a gap; segment count is transport context, not a model input limit. No novelty claim or experiment is justified. UCI has only 158 spam messages with at least 30 one-part GSM-7 septets available, and only 73 with 60. |

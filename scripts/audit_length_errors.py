@@ -45,11 +45,18 @@ def main():
     data["prediction"] = ""
     data["fold"] = 0
     if args.overlap:
-        short_spam = data.loc[data.label.eq("spam") & data.length.le(BANDS[0][2])].copy()
+        short_messages = data.loc[data.length.le(BANDS[0][2]), ["label"]].copy()
         for method in methods:
             predict_by_fold(data, method)
-            short_spam[method] = data.loc[short_spam.index, "prediction"].eq("spam")
+            short_messages[method] = data.loc[short_messages.index, "prediction"].eq("spam")
+        short_spam = short_messages[short_messages.label.eq("spam")]
         print(short_spam.groupby(list(methods)).size().rename("messages").to_string())
+        for name, detected in (
+            ("Logistic Regression", short_messages["logistic"]),
+            ("Any of the three methods", short_messages[list(methods)].any(axis=1)),
+        ):
+            print(f"{name}: TP={sum(detected & short_messages.label.eq('spam'))}, "
+                  f"FP={sum(detected & short_messages.label.eq('ham'))}")
         return
 
     predict_by_fold(data, args.model)

@@ -18,7 +18,7 @@ Reproduce the baseline rows with `python -m scripts.audit_length_errors --model 
 
 Of the 47 short spam messages, all three methods missed 26 (55.3%). At least one method detected 21, and all three detected 3. Logistic Regression alone detected 8, fixed rules alone detected 4, and Naive Bayes alone detected 3. The remaining 3 were detected by exactly two methods.
 
-Among the 33 short spam messages missed by Logistic Regression, 7 were detected by one of the two baselines. These counts describe overlap among the existing validation predictions. They leave open how a combined classifier would trade off missed spam against false alarms.
+Among the 33 short spam messages missed by Logistic Regression, 7 were detected by one of the two baselines. An exploratory rule that flagged a short message when any of the three methods flagged it raised recall from 29.8% (14/47) to 44.7% (21/47). False positives increased from 1 to 54 among 3,143 ham messages, and precision fell from 93.3% (14/15) to 28.0% (21/75). This comparison reuses the same validation folds after the overlap analysis and needs independent validation before any deployment decision.
 
 Run `python -m scripts.audit_length_errors --overlap` to reproduce the joint counts. The command prints only aggregate results.
 
