@@ -74,6 +74,8 @@ Using the same five held-out folds, we grouped Logistic Regression predictions b
 
 The two baseline methods also had their lowest spam recall on short messages. The fixed rules detected 9 of 47 short spam messages (19.1%) and Multinomial Naive Bayes detected 7 (14.9%). The fixed rules produced 53 false positives in the short band, compared with zero for Naive Bayes and one for Logistic Regression. All methods used the same validation messages. [Full comparison by length](../reports/LENGTH_ERRORS.md)
 
+The three methods jointly missed 26 of the 47 short spam messages (55.3%). Either baseline detected 7 of the 33 short spam messages missed by Logistic Regression. This shows that some errors were shared and others differed across methods. [Overlap counts and reproduction command](../reports/LENGTH_ERRORS.md#shared-errors-on-short-spam)
+
 ## 5. Discussion
 
 Within this corpus and fixed protocol, Logistic Regression produced a higher pooled spam F1 and recall than the rule baseline and Multinomial Naive Bayes. Naive Bayes produced no false positives in the pooled folds but had lower spam recall. These are differences among the three methods in this experiment; they do not establish that one method is generally superior.

@@ -19,16 +19,9 @@ def counts(rows):
     )
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=("logistic", "naive-bayes", "rules"), default="logistic")
-    args = parser.parse_args()
-    data, _ = load_messages()
-    data["length"] = data.text.str.len()
-    data["prediction"] = ""
-    data["fold"] = 0
-    model_name = "Multinomial Naive Bayes" if args.model == "naive-bayes" else "Logistic Regression"
-    model = None if args.model == "rules" else make_models()[model_name]
+def predict_by_fold(data, method):
+    model_name = "Multinomial Naive Bayes" if method == "naive-bayes" else "Logistic Regression"
+    model = None if method == "rules" else make_models()[model_name]
     splitter = StratifiedKFold(n_splits=N_SPLITS, shuffle=True, random_state=RANDOM_STATE)
     for fold, (train_idx, valid_idx) in enumerate(splitter.split(data.text, data.label), 1):
         train, valid = data.iloc[train_idx], data.iloc[valid_idx]
@@ -40,6 +33,26 @@ def main():
         data.loc[valid.index, "prediction"] = predictions
         data.loc[valid.index, "fold"] = fold
 
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    methods = ("logistic", "naive-bayes", "rules")
+    parser.add_argument("--model", choices=methods, default="logistic")
+    parser.add_argument("--overlap", action="store_true", help="report joint detections on short spam")
+    args = parser.parse_args()
+    data, _ = load_messages()
+    data["length"] = data.text.str.len()
+    data["prediction"] = ""
+    data["fold"] = 0
+    if args.overlap:
+        short_spam = data.loc[data.label.eq("spam") & data.length.le(BANDS[0][2])].copy()
+        for method in methods:
+            predict_by_fold(data, method)
+            short_spam[method] = data.loc[short_spam.index, "prediction"].eq("spam")
+        print(short_spam.groupby(list(methods)).size().rename("messages").to_string())
+        return
+
+    predict_by_fold(data, args.model)
     print("Overall (TN, FP, FN, TP):", counts(data))
     print("| Length | Ham | Spam | FP | FN | Spam recall | Recall range across folds |")
     print("|---|---:|---:|---:|---:|---:|---:|")

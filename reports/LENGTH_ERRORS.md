@@ -14,6 +14,14 @@ All three methods had their lowest pooled spam recall in the short band. Across 
 
 Reproduce the baseline rows with `python -m scripts.audit_length_errors --model rules` and `python -m scripts.audit_length_errors --model naive-bayes`.
 
+## Shared errors on short spam
+
+Of the 47 short spam messages, all three methods missed 26 (55.3%). At least one method detected 21, and all three detected 3. Logistic Regression alone detected 8, fixed rules alone detected 4, and Naive Bayes alone detected 3. The remaining 3 were detected by exactly two methods.
+
+Among the 33 short spam messages missed by Logistic Regression, 7 were detected by one of the two baselines. These counts describe overlap among the existing validation predictions. They leave open how a combined classifier would trade off missed spam against false alarms.
+
+Run `python -m scripts.audit_length_errors --overlap` to reproduce the joint counts. The command prints only aggregate results.
+
 ## Logistic Regression detail
 
 The Logistic Regression pipeline was refit within each of the original five stratified folds (seed 42). Predictions were pooled for messages held out from their respective training folds. Length is measured on the original message text in Unicode code points, including spaces and punctuation. The descriptive bands were fixed before inspecting subgroup predictions. Reproduce this analysis from the repository root with `python -m scripts.audit_length_errors` after setting up the documented environment and dataset.
