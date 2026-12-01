@@ -20,6 +20,21 @@ The prior source review leaves no selected external corpus. Mendeley access and 
 
 ## Candidate review on 2026-12-01
 
+### SmishX upstream data decision
+
+Section 4.1 identifies the sources below. GitHub's contents API lists `data/dataset.csv` in the authors' release. This review used paper, license, and repository metadata.
+
+| Source cited by SmishX | Data terms and provenance assessment |
+|---|---|
+| [4] [Almeida et al., SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) | UCI lists CC BY 4.0. This is the project's training corpus and a documented upstream source of the SmishX malicious subset. The number of reused rows is unknown. |
+| [37] [Kaggle SMS-Data](https://www.kaggle.com/datasets/dshah1612/sms-data) | The publisher metadata returned by the Kaggle API lists CC0. Its description concerns riders' SMS and financial activity. The metadata leaves consent, de-identification, and upstream rights unresolved. |
+| [54] [Mishra and Soni](https://data.mendeley.com/datasets/f45bkkt8pr/1) | The original record lists CC BY 4.0. SmishX cites it for both subsets. The original source description leaves possible UCI overlap and row provenance unresolved. |
+| [56] [Nahapetyan et al.](https://github.com/wspr-ncsu/sms-phishing) | The upstream repository posts an MIT license. Its release documentation describes third-party gateway messages with destination numbers. The repository license alone leaves rights and privacy handling of that content unresolved. |
+| [81] [Timko and Rahman](https://arxiv.org/abs/2309.07447) | The author preprint identifies the cited study. A dataset-specific reuse grant covering the sampled messages was not verified. |
+| Researchers' personal archives | Section 4.1 reports 22 additional legitimate messages. This review found no separate terms or permission documentation for these messages. |
+
+**Decision.** The full release does not meet the eligibility criteria for this project. The [SmishX MIT license](https://github.com/yizhu-joy/SmishX/blob/main/LICENSE) leaves unresolved upstream message rights and privacy questions, and the [paper](https://www.usenix.org/system/files/soups2025-wang.pdf#page=6) explicitly cites UCI as an input source. An attributable subset with documented reuse terms and acceptable privacy handling would allow further review. No message rows were downloaded or matched. Exact and normalized overlap counts are therefore unavailable.
+
 The SmishX authors publish a manually relabeled collection of 1,200 messages. Section 4.1 reports 622 legitimate messages, 319 spam messages, and 259 phishing messages. The spam and legitimate labels make this a plausible candidate for the primary comparison. Keep phishing separate for any transfer analysis. The source mix includes existing corpora and 22 messages from researchers' personal archives. Selection of messages with links was restricted to active URLs, which may affect the observed length distribution. [Paper](https://www.usenix.org/system/files/soups2025-wang.pdf#page=6)
 
 The authors' public repository lists an MIT license and a data directory. This review confirmed those repository facts. The reuse terms of the component datasets and independence from UCI still need verification. Before selecting SmishX, trace the upstream sources cited in Section 4.1, verify the applicable data terms, and audit overlap and class support by length under the eligibility criteria above. [Author repository](https://github.com/yizhu-joy/SmishX)
