@@ -39,6 +39,10 @@ See [reports/RESULTS.md](reports/RESULTS.md) for per-fold metrics and confusion 
 
 The app can display signed TF-IDF feature contributions for its Logistic Regression prediction. These values decompose the model's linear score; they are not causal or semantic explanations. See the [Model Card](docs/MODEL_CARD.md) for intended use and additional limitations.
 
+### Where the models missed spam
+
+All three methods had their lowest spam recall on messages of up to 80 Unicode code points. Logistic Regression detected 14 of 47 short spam messages (29.8%). An exploratory rule that flagged a short message when any method predicted spam detected 21 of 47 and raised false alarms among short ham messages from 1 to 54. These findings come from the same five validation folds on the historical UCI corpus. [Full breakdown and reproduction commands](reports/LENGTH_ERRORS.md)
+
 ## Workflow
 
 ```mermaid
