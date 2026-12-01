@@ -11,6 +11,8 @@ The UCI analysis found lower spam recall on short messages for all three methods
 
 ## Evaluation
 
+The [Mendeley V1 evaluation report](../reports/EXTERNAL_LENGTH_ERRORS.md) records official archive access, measured UCI overlap and the short-message results on the remaining subset.
+
 - Fit the existing learned pipelines on deduplicated UCI data using their checked-in settings and prediction defaults. Run the fixed rules as a reference. Freeze the code revision and label mapping before evaluation. Use the external corpus only for evaluation.
 - Reuse the original length bands on the unmodified evaluation text, measured in Unicode code points (up to 80, 81–160, and 161 or more).
 - Report class support, TP, FP, TN, FN, recall, precision and F1 by band. Show undefined ratios as unavailable and present raw denominators. Report sampling uncertainty with a documented method that respects campaign or source clusters if available. Flag sparse bands and distinguish descriptive results from conclusions about transfer.
