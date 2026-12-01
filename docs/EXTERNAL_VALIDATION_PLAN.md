@@ -17,3 +17,11 @@ The UCI analysis found lower spam recall on short messages for all three methods
 - Keep the exploratory combined rule separate from the primary comparison. If evaluated, report changes in detected spam and false alarms against Logistic Regression using the same short messages.
 
 The prior source review leaves no selected external corpus. Mendeley access and independence remain unresolved in that review, and the other candidates have documented rights, privacy, or class-coverage limitations. This plan records the measurement design before external results exist. [Prior dataset review](JOURNAL_READINESS.md)
+
+## Candidate review on 2026-12-01
+
+The SmishX authors publish a manually relabeled collection of 1,200 messages. Section 4.1 reports 622 legitimate messages, 319 spam messages, and 259 phishing messages. The spam and legitimate labels make this a plausible candidate for the primary comparison. Keep phishing separate for any transfer analysis. The source mix includes existing corpora and 22 messages from researchers' personal archives. Selection of messages with links was restricted to active URLs, which may affect the observed length distribution. [Paper](https://www.usenix.org/system/files/soups2025-wang.pdf#page=6)
+
+The authors' public repository lists an MIT license and a data directory. This review confirmed those repository facts. The reuse terms of the component datasets and independence from UCI still need verification. Before selecting SmishX, trace the upstream sources cited in Section 4.1, verify the applicable data terms, and audit overlap and class support by length under the eligibility criteria above. [Author repository](https://github.com/yizhu-joy/SmishX)
+
+The official Mendeley landing page still describes 5,971 messages with legitimate, spam, and smishing labels. This follow-up verified the landing page only. Official archive access and row-level independence remain unresolved. [Mendeley record](https://data.mendeley.com/datasets/f45bkkt8pr/1)
