@@ -15,7 +15,7 @@ def main(path):
     checksum = "1bbd1e9e82c3ea023112207b80da268a5c4a07d2353c2b0898360ab037fa9a64"
     if hashlib.sha256(path.read_bytes()).hexdigest() != checksum:
         raise ValueError("Unexpected IMC 2025 CSV checksum")
-    data = pd.read_csv(path, usecols=["text", "language", "scam_type", "sender_id"],
+    data = pd.read_csv(path, usecols=["text", "language", "scam_type", "sender_id", "time"],
                        dtype={"sender_id": "string"})
     english = data.loc[data.language.eq("English"), "text"]
     text = english.dropna()
@@ -32,6 +32,9 @@ def main(path):
     has_features = pd.Series(features.getnnz(axis=1) > 0, index=text.index)
     lengths = text.str.len()
     first_normalized = ~text.map(normalize).duplicated()
+    timestamps = data.loc[text.index, "time"].astype("string").str.strip()
+    iso_prefix = timestamps.str.extract(r"^(\d{4}-\d{2}-\d{2})\b", expand=False)
+    has_iso_date = pd.to_datetime(iso_prefix, format="%Y-%m-%d", errors="coerce").notna()
     for label, included in (
         ("Exact deduplication", text.notna()),
         ("Normalized deduplication (first released row)", first_normalized),
@@ -43,6 +46,7 @@ def main(path):
                 mask &= lengths.le(upper)
             print(band, int(prediction[mask].eq("spam").sum()), int(mask.sum()))
             if label == "Exact deduplication":
+                print("  With valid ISO date prefix:", int((mask & has_iso_date).sum()))
                 covered = mask & has_features
                 empty = mask & ~has_features
                 print("  With features (flagged, total):",
