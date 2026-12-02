@@ -24,6 +24,19 @@ We fit the repository's existing Multinomial Naive Bayes pipeline on deduplicate
 
 Naive Bayes flagged fewer reports in every band than Logistic Regression. Its short-band share exceeded its medium-band share, reversing the ordering observed for Logistic Regression. This shows that the direction of the IMC length pattern depends on the fitted classifier and its default decision rule. The baseline flagged only 56 reports in total. The positive-only cohort leaves false-alarm rates unavailable for both models.
 
+### Comparison at matched flag budgets
+
+We ranked the same 15,969 reports by each fitted model's spam score and compared the top 56 and top 1,168 reports. These exploratory budgets are the counts flagged by Naive Bayes and Logistic Regression at their defaults on this cohort. No score ties crossed either cutoff for either model.
+
+| Budget | Model | Short flagged (of 1,792) | Medium flagged (of 9,821) | Long flagged (of 4,356) |
+|---:|---|---:|---:|---:|
+| 56 | Logistic Regression | 4 | 24 | 28 |
+| 56 | Naive Bayes | 15 | 32 | 9 |
+| 1,168 | Logistic Regression | 57 | 566 | 545 |
+| 1,168 | Naive Bayes | 255 | 666 | 247 |
+
+At both matched budgets, the short-band flagged share was below the medium-band share for Logistic Regression and above it for Naive Bayes. The difference in ordering therefore persists at the two common budgets studied. Budgets were chosen using this cohort's predictions. The positive-only cohort cannot establish performance at an equal false-alarm rate or support a deployment threshold.
+
 ## Sensitivity to internal deduplication
 
 ### Length cutoff sensitivity

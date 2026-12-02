@@ -102,6 +102,8 @@ On IMC, all four released scam-category groups with at least 100 reports in each
 
 ## 5. Discussion
 
+The opposite short-versus-medium ordering for Logistic Regression and Naive Bayes persisted when each model flagged the same number of IMC reports, at budgets of 56 and 1,168. This exploratory comparison controls total flags within the positive-only cohort. A comparison at matched false-alarm rates would require legitimate messages. [Matched budgets](../reports/IMC25_SMISHING_TRANSFER.md#comparison-at-matched-flag-budgets)
+
 An additional IMC comparison with the UCI-trained Multinomial Naive Bayes baseline found flagged shares of 0.84% for short and 0.33% for medium reports. This reverses Logistic Regression's ordering at the default decision rules. The lower short-band share on IMC should therefore be stated for Logistic Regression specifically. [Model comparison](../reports/IMC25_SMISHING_TRANSFER.md#comparison-with-multinomial-naive-bayes)
 
 The IMC release provides many short and medium reported smishing examples. The classifier flagged fewer than 6% in each of those length bands, indicating limited transfer from UCI spam labels to this reporting population. Comparison with Mendeley is descriptive because the releases use different labels and selection procedures. The IMC release contains no legitimate control group, so it leaves false-alarm rates, precision, and binary F1 unanswered. Shared templates or campaigns can also affect the apparent support in individual bands.

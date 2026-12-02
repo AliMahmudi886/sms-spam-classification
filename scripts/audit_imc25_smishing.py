@@ -40,6 +40,20 @@ def main(path):
             mask &= lengths.le(upper)
         print(band, int(baseline_flagged[mask].sum()), int(mask.sum()))
     flagged = prediction.eq("spam")
+    print("Matched flag budgets (flagged counts by length):")
+    for name, pipeline in (("Logistic Regression", model), ("Naive Bayes", baseline)):
+        spam_column = list(pipeline.classes_).index("spam")
+        scores = pd.Series(pipeline.predict_proba(text)[:, spam_column], index=text.index)
+        ranked = scores.sort_values(ascending=False, kind="stable")
+        for budget in sorted({int(flagged.sum()), int(baseline_flagged.sum())}):
+            if budget == 0:
+                continue
+            selected = ranked.iloc[:budget]
+            boundary_tie = budget < len(ranked) and selected.iloc[-1] == ranked.iloc[budget]
+            selected_lengths = lengths.loc[selected.index]
+            print(name, budget, "boundary tie:", boundary_tie,
+                  "short, medium, long:", int(selected_lengths.le(80).sum()),
+                  int(selected_lengths.between(81, 160).sum()), int(selected_lengths.gt(160).sum()))
     medium_limit = BANDS[1][2]
     print("Length cutoff sensitivity (short flagged/total, medium flagged/total):")
     for cutoff in (60, 80, 100):
