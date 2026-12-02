@@ -15,7 +15,8 @@ def main(path):
     checksum = "1bbd1e9e82c3ea023112207b80da268a5c4a07d2353c2b0898360ab037fa9a64"
     if hashlib.sha256(path.read_bytes()).hexdigest() != checksum:
         raise ValueError("Unexpected IMC 2025 CSV checksum")
-    data = pd.read_csv(path, usecols=["text", "language", "scam_type"])
+    data = pd.read_csv(path, usecols=["text", "language", "scam_type", "sender_id"],
+                       dtype={"sender_id": "string"})
     english = data.loc[data.language.eq("English"), "text"]
     text = english.dropna()
     text = text[text.str.strip().ne("")].drop_duplicates()
@@ -68,6 +69,22 @@ def main(path):
         print("Category-standardized flagged shares (short, medium):",
               f"{(rates[True] * weights).sum() / weights.sum():.4%}",
               f"{(rates[False] * weights).sum() / weights.sum():.4%}")
+
+
+    groups["sender"] = data.loc[groups.index, "sender_id"].str.strip().replace("", pd.NA)
+    sender_stats = groups.groupby(["sender", "short"]).flagged.agg(["mean", "size"]).unstack()
+    paired = sender_stats.dropna(subset=[("mean", True), ("mean", False)])
+    print("Released sender categories represented in both bands:", len(paired))
+    if not paired.empty:
+        short_rate = paired["mean"][True]
+        medium_rate = paired["mean"][False]
+        print("Paired support (short, medium):", int(paired["size"][True].sum()),
+              int(paired["size"][False].sum()))
+        print("Equal-category flagged shares (short, medium):",
+              f"{short_rate.mean():.4%}", f"{medium_rate.mean():.4%}")
+        print("Sender-category directions (short lower, tied, higher):",
+              int(short_rate.lt(medium_rate).sum()), int(short_rate.eq(medium_rate).sum()),
+              int(short_rate.gt(medium_rate).sum()))
 
 
 if __name__ == "__main__":

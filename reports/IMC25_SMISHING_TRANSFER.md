@@ -44,4 +44,8 @@ On the exactly deduplicated cohort, we grouped short and medium reports by the r
 
 This exploratory comparison applies to the four eligible group values. It addresses differences in the mix of those values. Campaign composition and other within-group differences remain possible explanations.
 
+## Sensitivity to released sender categories
+
+The released `sender_id` column has three distinct nonmissing values, including email and alphanumeric. We treated these as category values. Individual sender and campaign identifiers were unavailable for this comparison. All three category values occurred in both the short and medium bands, covering 967 short and 4,968 medium reports after exact text deduplication. We excluded missing or blank values. The flagged share was lower for short reports in each category. Weighting each category equally gave flagged shares of 2.50% for short and 7.39% for medium reports. This descriptive comparison covers records with a category in both bands and leaves within-category dependence unresolved.
+
 Download the [pinned CSV](https://raw.githubusercontent.com/reportsmishing/Smishing-Dataset-IMC25/a6175560b57387199871e51fbef6bc523d2516b4/dataset/final_dataset_output.csv) to the ignored raw-data directory. Run `python -m scripts.audit_imc25_smishing data/raw/imc25.csv` with the usual UCI setup. The script verifies the CSV hash and prints aggregate counts for both deduplication rules.
