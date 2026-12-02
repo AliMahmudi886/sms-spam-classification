@@ -11,6 +11,19 @@ The UCI analysis found lower spam recall on short messages for all three methods
 
 ## Evaluation
 
+### Independent dataset screen (2026-12-02)
+
+The target remains approximately 100 eligible spam messages in each of the two primary length bands after UCI overlap filtering, with legitimate messages for measuring false alarms.
+
+| Candidate | Eligibility decision |
+|---|---|
+| [Super SMS author repository](https://github.com/smspamresearch/spstudy) | Priority candidate for a provenance check. Its [paper](https://researchers.mq.edu.au/files/363874625/362875269.pdf) describes volunteer and other sources. Data-specific reuse terms and a separately attributable evaluation subset could not be verified from the inspected release materials. Post-filter support is unknown. |
+| [IMC 2025 Smishing release](https://github.com/reportsmishing/Smishing-Dataset-IMC25) | The release states CC BY 4.0, but its phishing-positive sample lacks legitimate controls. It cannot supply the planned spam-versus-ham evaluation or its false-alarm estimates. |
+| [ChatGPT-Extended SMS Spam Collection](https://data.mendeley.com/datasets/kr43v7kdmm/1) | The record lists CC BY 4.0 and explicitly combines UCI with generated messages. This release cannot establish independent real-world validation. |
+| [Mishra–Soni V1](https://data.mendeley.com/datasets/f45bkkt8pr/1) | The completed overlap audit left 7 short and 202 medium spam messages. It falls well below the short-band target and source-level independence remains unverified. [Measured audit](../reports/EXTERNAL_LENGTH_ERRORS.md) |
+
+This focused screen did not identify a qualifying release. No new corpus was downloaded or scored. The strongest follow-up lead is a separately attributable Super SMS subset with verifiable data terms and sufficient support after deduplication and overlap filtering.
+
 ### Precision target for a new independent corpus
 
 Screen for approximately 100 eligible spam messages in each primary band (up to 80 and 81–160 code points) after overlap filtering. With 100 independent observations, a two-sided 95% Wilson interval at 50% recall has a half-width of about 9.6 percentage points. This target concerns the precision of each recall estimate. A formal comparison between bands, or evaluation with campaign clusters, requires its own sample-size calculation. Count eligible support before scoring. The Mendeley subset has 7 short and 202 medium spam messages, so it falls short of the short-band target.
