@@ -24,6 +24,12 @@ The target remains approximately 100 eligible spam messages in each of the two p
 
 This focused screen did not identify a qualifying release. No new corpus was downloaded or scored. The strongest follow-up lead is a separately attributable Super SMS subset with verifiable data terms and sufficient support after deduplication and overlap filtering.
 
+### Super SMS release follow-up
+
+The [pinned repository snapshot](https://github.com/smspamresearch/spstudy/tree/a0889f36fb59e23a7f853a6932485d93d18b8afc) contains one consolidated corpus. Its [data README](https://github.com/smspamresearch/spstudy/blob/a0889f36fb59e23a7f853a6932485d93d18b8afc/Data/README.md) describes the coverage as 2012–2024. The CSV header contains only `SMSes` and `Labels`. The repository tree contains no separate volunteer release or row-to-source mapping and no license file was found. The repository API also returned no license metadata.
+
+The public snapshot therefore leaves both reuse permission and identification of volunteer rows unresolved. A versioned volunteer-only release or a row-to-source mapping, together with explicit dataset reuse terms, would allow a new eligibility check. This follow-up inspected repository metadata, documentation and the CSV header. Post-filter class support and UCI overlap were not measured.
+
 ### Precision target for a new independent corpus
 
 Screen for approximately 100 eligible spam messages in each primary band (up to 80 and 81–160 code points) after overlap filtering. With 100 independent observations, a two-sided 95% Wilson interval at 50% recall has a half-width of about 9.6 percentage points. This target concerns the precision of each recall estimate. A formal comparison between bands, or evaluation with campaign clusters, requires its own sample-size calculation. Count eligible support before scoring. The Mendeley subset has 7 short and 202 medium spam messages, so it falls short of the short-band target.
