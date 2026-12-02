@@ -1,12 +1,14 @@
 # Journal Readiness and Research Direction
 
-**Review date:** 2026-11-23
+**Review date:** 2026-12-02
 
 ## Current progress assessment
 
-The [external validation plan](EXTERNAL_VALIDATION_PLAN.md) specifies how to check whether the short-message recall pattern transfers to an independent English SMS corpus.
+The manuscript is approximately **80% complete as a draft**, up from 70%, after integrating the Mendeley transfer check. **Journal readiness is approximately 30%**, up from 20%, because the study now has a measured transfer check with a reproducible overlap audit. These are editorial milestone estimates.
 
-The manuscript is approximately **70% complete as a draft**, up from the earlier 60% estimate. The main evaluation and reproducible subgroup analyses are written. The discussion now documents the trade-off between recall and false positives when combining existing predictions for short messages. Final editorial review remains open. **Journal readiness remains approximately 20%** because a distinct contribution and independent validation remain open. These percentages are editorial milestone estimates. [Measured results](../reports/LENGTH_ERRORS.md)
+The Mendeley analysis excluded 4,362 normalized matches to UCI and retained 961 messages. The UCI-trained model detected 1 of 7 short spam messages and 102 of 202 medium-length spam messages. The short-band estimate is imprecise, and matching text alone cannot establish source or campaign independence. [Transfer results](../reports/EXTERNAL_LENGTH_ERRORS.md)
+
+Before submission, establish a distinct research contribution against the closest published comparisons, identify an independently sourced evaluation set with adequate short-spam support, and complete venue selection, final editorial review, and declarations. The [external validation plan](EXTERNAL_VALIDATION_PLAN.md) now records a sample precision target for screening candidate datasets before inspecting predictions.
 
 ## Earlier SMS direction checks
 

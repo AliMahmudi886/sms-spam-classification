@@ -11,6 +11,12 @@ The UCI analysis found lower spam recall on short messages for all three methods
 
 ## Evaluation
 
+### Precision target for a new independent corpus
+
+Screen for approximately 100 eligible spam messages in each primary band (up to 80 and 81–160 code points) after overlap filtering. With 100 independent observations, a two-sided 95% Wilson interval at 50% recall has a half-width of about 9.6 percentage points. This target concerns the precision of each recall estimate. A formal comparison between bands, or evaluation with campaign clusters, requires its own sample-size calculation. Count eligible support before scoring. The Mendeley subset has 7 short and 202 medium spam messages, so it falls short of the short-band target.
+
+### Evaluation procedure
+
 The [Mendeley V1 evaluation report](../reports/EXTERNAL_LENGTH_ERRORS.md) records official archive access, measured UCI overlap and the short-message results on the remaining subset.
 
 - Fit the existing learned pipelines on deduplicated UCI data using their checked-in settings and prediction defaults. Run the fixed rules as a reference. Freeze the code revision and label mapping before evaluation. Use the external corpus only for evaluation.
