@@ -84,6 +84,16 @@ We evaluated the UCI-trained Logistic Regression pipeline on the ham and spam cl
 
 We applied the UCI-trained Logistic Regression pipeline to the English original-text subset of the IMC 2025 release of public smishing reports. After removing blank texts and exact internal duplicates, 15,969 texts remained. None matched UCI exactly or after Unicode NFKC normalization, case folding, and whitespace collapse. The classifier flagged 57 of 1,792 short reports (3.2%), 566 of 9,821 medium reports (5.8%), and 545 of 4,356 long reports (12.5%). These lengths are measured on the released text, which may differ from the original message. [Source, exclusions, and reproduction command](../reports/IMC25_SMISHING_TRANSFER.md)
 
+### 4.4 Summary across evaluation settings
+
+| Evaluation setting | Positive label | Short (up to 80) | Medium (81–160) | Long (161+) | False positives among ham |
+|---|---|---:|---:|---:|---:|
+| UCI, pooled held-out folds | Spam | 14/47 (29.8%) | 389/553 (70.3%) | 39/53 (73.6%) | 1/4,518 |
+| Mendeley V1, after UCI overlap filtering | Spam | 1/7 (14.3%) | 102/202 (50.5%) | 2/16 (12.5%) | 0/736 |
+| IMC 2025, English reports | Reported smishing | 57/1,792 (3.2%) | 566/9,821 (5.8%) | 545/4,356 (12.5%) | Unavailable |
+
+Cells show the number flagged by Logistic Regression divided by the number of positive examples in each band. UCI uses predictions from models fit inside each training fold. Both transfer checks use a model fit on the full deduplicated UCI training corpus. The short-band rate is below the medium-band rate in each setting. Differences between releases can also reflect label definitions, collection methods, and campaign composition. The ordering between medium and long reverses in Mendeley, where the long band has only 16 positive examples.
+
 ## 5. Discussion
 
 The IMC release provides many short and medium reported smishing examples. The classifier flagged fewer than 6% in each of those length bands, indicating limited transfer from UCI spam labels to this reporting population. Comparison with Mendeley is descriptive because the releases use different labels and selection procedures. The IMC release contains no legitimate control group, so it leaves false-alarm rates, precision, and binary F1 unanswered. Shared templates or campaigns can also affect the apparent support in individual bands.
