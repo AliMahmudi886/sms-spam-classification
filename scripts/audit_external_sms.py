@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import re
 import unicodedata
 from pathlib import Path
 from zipfile import ZipFile
@@ -13,10 +14,18 @@ from src.pipeline import load_messages, make_models
 
 
 SHA256 = "9bbf3188fdad81495d8e82825648b9b63b53fc86841a3d26c02629990b233cc3"
+UCI_REVIEW_THRESHOLDS = {
+    "Multinomial Naive Bayes": 0.15705442923367041,
+    "Logistic Regression": 0.44011606117389751,
+}
 
 
 def normalize(text):
     return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+
+
+def template_key(text):
+    return re.sub(r"\d+", "<number>", normalize(text))
 
 
 def main():
