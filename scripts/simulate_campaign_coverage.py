@@ -9,12 +9,19 @@ REPLICATES = 20_000
 SEED = 42017
 
 
+def hoeffding_bounds(contrast, short_sizes, medium_sizes):
+    """Bound the expected contrast conditional on sizes and independent campaigns."""
+    weight = short_sizes / short_sizes.sum() + medium_sizes / medium_sizes.sum()
+    half_width = np.sqrt(2 * np.log(40) * np.square(weight).sum())
+    return np.maximum(-2, contrast - half_width), np.minimum(2, contrast + half_width)
+
+
 def simulate(rng, sizes, discordance, effect, dependence):
     """Use shared campaign shocks with opposite signs in the two bands."""
     campaigns = len(sizes)
     repeats = np.count_nonzero(sizes > 1)
     if not has_campaign_support(campaigns, repeats):
-        return 0, 0, float("nan")
+        return 0, 0, float("nan"), 0, 0, float("nan")
 
     shock = rng.choice([-dependence, dependence], size=(REPLICATES, campaigns))
     totals = []
@@ -31,15 +38,23 @@ def simulate(rng, sizes, discordance, effect, dependence):
     (short, short_scores), (medium, medium_scores) = totals
     half_width, variance = campaign_half_width(short_scores - medium_scores)
     issued = (variance > 0) & (independent_variance > 0)
-    covered = issued & (np.abs(short - medium - effect) <= half_width)
-    return issued.sum(), covered.sum(), np.median(half_width[issued]) * 100
+    contrast = short - medium
+    covered = issued & (np.abs(contrast - effect) <= half_width)
+    lower, upper = hoeffding_bounds(contrast, sizes, sizes)
+    bounded_covered = (lower <= effect) & (effect <= upper)
+    return (
+        issued.sum(), covered.sum(), np.median(half_width[issued]) * 100,
+        len(contrast), bounded_covered.sum(), np.median(upper - lower) * 50,
+    )
 
 
 def main():
     rng = np.random.default_rng(SEED)
     print(f"Seed={SEED}, replicates per scenario={REPLICATES}")
-    print("| Campaigns | Sizes per band | Outcome setting | Issued | Coverage given issued | Covered / all | Median half-width (pp) |")
-    print("|---:|---|---|---:|---:|---:|---:|")
+    print("| Campaigns | Sizes per band | Outcome setting | t issued | t coverage given issued | "
+          "t covered / all | t median half-width (pp) | Hoeffding issued | "
+          "Hoeffding covered / all | Hoeffding median half-span (pp) |")
+    print("|---:|---|---|---:|---:|---:|---:|---:|---:|---:|")
     layouts = [
         ("5 each", np.full(10, 5)),
         ("1 each", np.ones(20, dtype=int)),
@@ -54,11 +69,15 @@ def main():
     ]
     for label, sizes in layouts:
         for setting, discordance, effect, dependence in settings:
-            issued, covered, half_width = simulate(rng, sizes, discordance, effect, dependence)
+            issued, covered, half_width, bounded_issued, bounded_covered, half_span = simulate(
+                rng, sizes, discordance, effect, dependence
+            )
             conditional = f"{covered / issued:.2%}" if issued else "—"
             width = f"{half_width:.2f}" if issued else "—"
+            bounded_width = f"{half_span:.2f}" if bounded_issued else "—"
             print(f"| {len(sizes)} | {label} | {setting} | {issued:,} | {conditional} | "
-                  f"{covered / REPLICATES:.2%} | {width} |")
+                  f"{covered / REPLICATES:.2%} | {width} | {bounded_issued:,} | "
+                  f"{bounded_covered / REPLICATES:.2%} | {bounded_width} |")
 
 
 if __name__ == "__main__":
