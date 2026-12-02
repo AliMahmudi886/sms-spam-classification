@@ -38,4 +38,10 @@ We repeated the analysis after grouping texts by NFKC normalization, case foldin
 
 The short-band flagged share remained below the medium-band share. The gap was 2.6 percentage points with exact deduplication and 2.7 points with normalized deduplication, calculated before rounding. Related campaign templates may survive both procedures.
 
+## Sensitivity to scam category mix
+
+On the exactly deduplicated cohort, we grouped short and medium reports by the released `scam_type` value. We kept four groups with at least 100 reports in each band, covering 1,511 short and 8,287 medium reports. Each group had a lower flagged share in the short band. To compare the bands at the same category mix, we weighted each group's band-specific rates by that group's combined short and medium support. The resulting flagged shares were **2.42% for short** and **5.42% for medium**, a gap of 3.01 percentage points before rounding the rates.
+
+This exploratory comparison applies to the four eligible group values. It addresses differences in the mix of those values. Campaign composition and other within-group differences remain possible explanations.
+
 Download the [pinned CSV](https://raw.githubusercontent.com/reportsmishing/Smishing-Dataset-IMC25/a6175560b57387199871e51fbef6bc523d2516b4/dataset/final_dataset_output.csv) to the ignored raw-data directory. Run `python -m scripts.audit_imc25_smishing data/raw/imc25.csv` with the usual UCI setup. The script verifies the CSV hash and prints aggregate counts for both deduplication rules.
