@@ -20,6 +20,17 @@ TARGET_HALF_WIDTH = 0.10
 PRIMARY_POSITIVE_FLOOR = 200
 
 
+def has_campaign_support(campaigns, repeated_campaigns):
+    return campaigns >= MIN_CAMPAIGNS and repeated_campaigns >= MIN_REPEAT_CAMPAIGNS
+
+
+def campaign_half_width(contributions):
+    """Return the nominal 95% half-width, with campaigns on the last axis."""
+    k = contributions.shape[-1]
+    variance = k / (k - 1) * np.square(contributions).sum(axis=-1)
+    return t.ppf(0.975, df=k - 1) * np.sqrt(variance), variance
+
+
 def load_pilot(path):
     """Read the minimal, redacted schema and reject ambiguous input."""
     data = pd.read_csv(path, dtype="string", keep_default_na=False)
@@ -45,7 +56,7 @@ def band_summary(group, band):
     print(f"  NB only={int(group.difference.eq(1).sum())}, "
           f"LR only={int(group.difference.eq(-1).sum())}, "
           f"discordance={group.difference.ne(0).mean():.2%}, NB minus LR={100 * mean:.2f} pp")
-    if k < MIN_CAMPAIGNS or repeats < MIN_REPEAT_CAMPAIGNS:
+    if not has_campaign_support(k, repeats):
         print("  Descriptive campaign ICC unavailable: insufficient campaign support.")
         return stats, mean, repeats
     if n > k:
@@ -66,7 +77,7 @@ def report_contrast(short, medium):
     summaries = [band_summary(group, band) for group, band in zip(cohorts, ("Short", "Medium"))]
     means = [summary[1] for summary in summaries]
     print(f"Short-minus-medium paired contrast: {100 * (means[0] - means[1]):.2f} pp")
-    if any(len(stats) < MIN_CAMPAIGNS or repeats < MIN_REPEAT_CAMPAIGNS
+    if any(not has_campaign_support(len(stats), repeats)
            for stats, _, repeats in summaries):
         print("Cluster interval and sample update unavailable: insufficient campaign support.")
         return
@@ -76,13 +87,12 @@ def report_contrast(short, medium):
                      for group, (stats, mean, _) in zip(cohorts, summaries)]
     joint = pd.concat(contributions, axis=1).fillna(0)
     k = len(joint)
-    cluster_variance = k / (k - 1) * ((joint.iloc[:, 0] - joint.iloc[:, 1]) ** 2).sum()
+    half_width, cluster_variance = campaign_half_width((joint.iloc[:, 0] - joint.iloc[:, 1]).to_numpy())
     independent_variance = sum(group.difference.var(ddof=1) / len(group) for group in cohorts)
     print("Campaigns shared by both bands:", len(contributions[0].index.intersection(contributions[1].index)))
     if cluster_variance <= 0 or independent_variance <= 0:
         print("Cluster interval and sample update unavailable: degenerate variance.")
         return
-    half_width = t.ppf(0.975, df=k - 1) * math.sqrt(cluster_variance)
     contrast = means[0] - means[1]
     print(f"Approximate campaign-cluster 95% interval: "
           f"[{100 * (contrast - half_width):.2f}, {100 * (contrast + half_width):.2f}] pp")

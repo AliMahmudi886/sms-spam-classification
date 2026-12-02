@@ -89,3 +89,49 @@ The reported sample target uses the observed per-band discordance with conservat
 All five checks passed with `python -m unittest discover -s tests -p test_campaign_pilot.py -v`. In the fixture with 20 campaigns shared across bands, the short-minus-medium contrast in paired recall differences was 75 percentage points. The within-band ICC was 1 in both bands, as expected from identical paired outcomes within each campaign. The joint cluster variance was 3.226 times the individual-message variance, giving a planning target of 1,060 positive messages per band for the fixture. The test also checks the nominal interval, which is an unbounded approximation using a t critical value.
 
 Fixtures with too few campaigns or inadequate within-campaign replication retained descriptive paired counts and point estimates while withholding the ICC, cluster interval and updated target. A fixture with universal model agreement withheld the interval and sample target because the pilot variance was zero. Input checks verified rejection of a recipient column and invalid length, and preservation of string campaign IDs. These checks cover the calculations and input validation with synthetic data. They provide no empirical evidence about the models, the campaign dataset, or interval coverage on future samples.
+
+#### Monte Carlo coverage of the nominal 95% interval
+
+Run `python -m scripts.simulate_campaign_coverage`. We simulated 20,000 independent replicates per scenario with seed 42017 and used the same campaign support rule and interval calculation as the pilot. Layouts fix the message count per campaign in each band and share every campaign across the two bands. For a paired outcome D in {-1, 0, +1}, the probability of discordance is q. Conditional on discordance, the probability of +1 is (1 + mu/q)/2, where mu is the conditional mean of D. The short and medium means are delta/2 + S and -delta/2 - S. Each independent campaign draws S with equal probability from {-a, +a}; messages are independent conditional on S. The true contrast is delta. The independent, clustered, and rare clustered settings use (q, delta, a) = (0.30, 0.10, 0), (0.30, 0.10, 0.20), and (0.02, 0.02, 0.01), respectively.
+
+| Campaigns | Sizes per band | Outcome setting | Issued | Coverage given issued | Covered / all | Median half-width (pp) |
+|---:|---|---|---:|---:|---:|---:|
+| 10 | 5 each | Independent | 0 | — | 0.00% | — |
+| 10 | 5 each | Clustered | 0 | — | 0.00% | — |
+| 10 | 5 each | Rare clustered | 0 | — | 0.00% | — |
+| 20 | 1 each | Independent | 0 | — | 0.00% | — |
+| 20 | 1 each | Clustered | 0 | — | 0.00% | — |
+| 20 | 1 each | Rare clustered | 0 | — | 0.00% | — |
+| 20 | 2 each | Independent | 20,000 | 95.22% | 95.22% | 25.07 |
+| 20 | 2 each | Clustered | 20,000 | 94.97% | 94.97% | 29.79 |
+| 20 | 2 each | Rare clustered | 15,979 | 99.30% | 79.33% | 7.20 |
+| 20 | 10 each | Independent | 20,000 | 94.73% | 94.73% | 11.25 |
+| 20 | 10 each | Clustered | 20,000 | 94.67% | 94.67% | 21.37 |
+| 20 | 10 each | Rare clustered | 19,987 | 94.69% | 94.63% | 2.99 |
+| 40 | 2 each | Independent | 20,000 | 95.16% | 95.16% | 17.29 |
+| 40 | 2 each | Clustered | 20,000 | 95.25% | 95.25% | 20.55 |
+| 40 | 2 each | Rare clustered | 19,206 | 94.28% | 90.54% | 4.42 |
+| 40 | 10 each | Independent | 20,000 | 95.02% | 95.02% | 7.73 |
+| 40 | 10 each | Clustered | 20,000 | 94.80% | 94.80% | 14.66 |
+| 40 | 10 each | Rare clustered | 20,000 | 94.85% | 94.85% | 2.07 |
+| 80 | 2 each | Independent | 20,000 | 94.93% | 94.93% | 12.10 |
+| 80 | 2 each | Clustered | 20,000 | 94.94% | 94.94% | 14.33 |
+| 80 | 2 each | Rare clustered | 19,965 | 93.12% | 92.95% | 3.05 |
+| 80 | 10 each | Independent | 20,000 | 94.80% | 94.80% | 5.40 |
+| 80 | 10 each | Clustered | 20,000 | 95.04% | 95.04% | 10.22 |
+| 80 | 10 each | Rare clustered | 20,000 | 95.06% | 95.06% | 1.45 |
+| 20 | 95 + 19 × 5 | Independent | 20,000 | 90.42% | 90.42% | 9.56 |
+| 20 | 95 + 19 × 5 | Clustered | 20,000 | 67.41% | 67.41% | 25.19 |
+| 20 | 95 + 19 × 5 | Rare clustered | 19,948 | 84.93% | 84.71% | 2.63 |
+| 40 | 195 + 39 × 5 | Independent | 20,000 | 89.27% | 89.27% | 6.37 |
+| 40 | 195 + 39 × 5 | Clustered | 20,000 | 61.12% | 61.12% | 22.30 |
+| 40 | 195 + 39 × 5 | Rare clustered | 19,998 | 79.94% | 79.93% | 1.88 |
+| 80 | 395 + 79 × 5 | Independent | 20,000 | 88.88% | 88.88% | 4.35 |
+| 80 | 395 + 79 × 5 | Clustered | 20,000 | 57.07% | 57.07% | 20.96 |
+| 80 | 395 + 79 × 5 | Rare clustered | 20,000 | 72.69% | 72.69% | 1.43 |
+
+Coverage given issuance counts intervals that contain the true contrast among the replicates that returned an interval. Covered / all uses all 20,000 replicates as its denominator and therefore incorporates the chance of returning no interval. Median half-width is conditional on issuance. The maximum binomial Monte Carlo standard error for rates over all replicates is 0.36 percentage points. For conditional coverage estimates with at least 15,979 issued intervals, it is at most 0.40 points.
+
+For balanced sizes and 30% discordance, coverage was 94.67%–95.25%. In the rare clustered setting with 20 campaigns and two messages per band per campaign, 20.11% of replicates returned no interval. Conditional coverage was 99.30%, while only 79.33% of all replicates returned an interval containing the truth. When one campaign contributed half the messages in each band, coverage in the clustered setting was 67.41%, 61.12%, and 57.07% for 20, 40, and 80 campaigns. This is consistent with the broader concern about uneven cluster sizes in [MacKinnon and Webb (2017)](https://doi.org/10.1002/jae.2508).
+
+These fixed-layout scenarios do not estimate the campaign distribution of any dataset. They exclude partial campaign overlap and other forms of cross-band dependence. The count rule screens out sparse designs but is insufficient for nominal coverage under severe imbalance. For the real pilot, inspect the largest campaign share in each band and sensitivity to omitting large campaigns before interpreting the interval or using its variance to plan recruitment. The simulation does not establish a universal cutoff for imbalance or validate the sample-size procedure.
