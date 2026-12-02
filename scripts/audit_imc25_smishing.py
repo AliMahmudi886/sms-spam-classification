@@ -28,11 +28,17 @@ def main(path):
     model = make_models()["Logistic Regression"].fit(train.text, train.label)
     prediction = pd.Series(model.predict(text), index=text.index)
     lengths = text.str.len()
-    for band, lower, upper in BANDS:
-        mask = lengths.ge(lower)
-        if upper is not None:
-            mask &= lengths.le(upper)
-        print(band, int(prediction[mask].eq("spam").sum()), int(mask.sum()))
+    first_normalized = ~text.map(normalize).duplicated()
+    for label, included in (
+        ("Exact deduplication", text.notna()),
+        ("Normalized deduplication (first released row)", first_normalized),
+    ):
+        print(label)
+        for band, lower, upper in BANDS:
+            mask = included & lengths.ge(lower)
+            if upper is not None:
+                mask &= lengths.le(upper)
+            print(band, int(prediction[mask].eq("spam").sum()), int(mask.sum()))
 
 
 if __name__ == "__main__":

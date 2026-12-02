@@ -94,6 +94,8 @@ We applied the UCI-trained Logistic Regression pipeline to the English original-
 
 Cells show the number flagged by Logistic Regression divided by the number of positive examples in each band. UCI uses predictions from models fit inside each training fold. Both transfer checks use a model fit on the full deduplicated UCI training corpus. Using the unrounded counts, the short-band rate was lower than the medium-band rate by 40.6 percentage points on UCI, 36.2 on Mendeley, and 2.6 on IMC. These are descriptive within-setting differences. Differences between releases can also reflect label definitions, collection methods, and campaign composition. The ordering between medium and long reverses in Mendeley, where the long band has only 16 positive examples.
 
+In a sensitivity analysis on IMC, internal deduplication by normalized text removed 439 additional rows. The flagged share remained lower for short than medium reports (56/1,772 versus 557/9,511). [Deduplication procedure and results](../reports/IMC25_SMISHING_TRANSFER.md#sensitivity-to-internal-deduplication)
+
 ## 5. Discussion
 
 The IMC release provides many short and medium reported smishing examples. The classifier flagged fewer than 6% in each of those length bands, indicating limited transfer from UCI spam labels to this reporting population. Comparison with Mendeley is descriptive because the releases use different labels and selection procedures. The IMC release contains no legitimate control group, so it leaves false-alarm rates, precision, and binary F1 unanswered. Shared templates or campaigns can also affect the apparent support in individual bands.
