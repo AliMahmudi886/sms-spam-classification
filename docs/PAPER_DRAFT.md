@@ -92,7 +92,7 @@ We applied the UCI-trained Logistic Regression pipeline to the English original-
 | Mendeley V1, after UCI overlap filtering | Spam | 1/7 (14.3%) | 102/202 (50.5%) | 2/16 (12.5%) | 0/736 |
 | IMC 2025, English reports | Reported smishing | 57/1,792 (3.2%) | 566/9,821 (5.8%) | 545/4,356 (12.5%) | Unavailable |
 
-Cells show the number flagged by Logistic Regression divided by the number of positive examples in each band. UCI uses predictions from models fit inside each training fold. Both transfer checks use a model fit on the full deduplicated UCI training corpus. Using the unrounded counts, the short-band rate was lower than the medium-band rate by 40.5 percentage points on UCI, 36.2 on Mendeley, and 2.6 on IMC. These are descriptive within-setting differences. Differences between releases can also reflect label definitions, collection methods, and campaign composition. The ordering between medium and long reverses in Mendeley, where the long band has only 16 positive examples.
+Cells show the number flagged by Logistic Regression divided by the number of positive examples in each band. UCI uses predictions from models fit inside each training fold. Both transfer checks use a model fit on the full deduplicated UCI training corpus. Using the unrounded counts, the short-band rate was lower than the medium-band rate by 40.6 percentage points on UCI, 36.2 on Mendeley, and 2.6 on IMC. These are descriptive within-setting differences. Differences between releases can also reflect label definitions, collection methods, and campaign composition. The ordering between medium and long reverses in Mendeley, where the long band has only 16 positive examples.
 
 ## 5. Discussion
 
