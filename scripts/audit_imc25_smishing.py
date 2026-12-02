@@ -31,6 +31,14 @@ def main(path):
     prediction = pd.Series(model.named_steps["classifier"].predict(features), index=text.index)
     has_features = pd.Series(features.getnnz(axis=1) > 0, index=text.index)
     lengths = text.str.len()
+    flagged = prediction.eq("spam")
+    medium_limit = BANDS[1][2]
+    print("Length cutoff sensitivity (short flagged/total, medium flagged/total):")
+    for cutoff in (60, 80, 100):
+        short = lengths.le(cutoff)
+        medium = lengths.gt(cutoff) & lengths.le(medium_limit)
+        print(cutoff, f"{int(flagged[short].sum())}/{int(short.sum())}",
+              f"{int(flagged[medium].sum())}/{int(medium.sum())}")
     first_normalized = ~text.map(normalize).duplicated()
     timestamps = data.loc[text.index, "time"].astype("string").str.strip()
     iso_prefix = timestamps.str.extract(r"^(\d{4}-\d{2}-\d{2})\b", expand=False)

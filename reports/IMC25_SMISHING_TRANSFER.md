@@ -14,6 +14,18 @@ This positive-class transfer check measures how often a spam classifier flags re
 
 ## Sensitivity to internal deduplication
 
+### Length cutoff sensitivity
+
+Using the exactly deduplicated cohort and fixed model predictions, we varied the short cutoff and defined the adjacent medium band as cutoff + 1 through 160 Unicode code points.
+
+| Short cutoff | Short flagged | Medium flagged | Gap (percentage points) |
+|---|---:|---:|---:|
+| 60 | 24/945 (2.54%) | 599/10668 (5.61%) | 3.08 |
+| 80 | 57/1792 (3.18%) | 566/9821 (5.76%) | 2.58 |
+| 100 | 99/3303 (3.00%) | 524/8310 (6.31%) | 3.31 |
+
+The short group had a lower flagged share at all three cutoffs. This is a descriptive sensitivity check on the same reports. The groups change with the cutoff.
+
 ### Coverage of the fitted TF-IDF vocabulary
 
 On the exactly deduplicated cohort, we counted nonzero TF-IDF features using the vectorizer fitted on UCI. All 50 zero-feature texts received the ham label.
