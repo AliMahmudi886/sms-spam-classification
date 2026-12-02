@@ -12,6 +12,18 @@ The evaluation used original text from rows labeled English. Of 22,078 English r
 
 This positive-class transfer check measures how often a spam classifier flags reported smishing. It lacks legitimate controls, so false-alarm rates, precision, and binary F1 are unavailable. Length describes the released text, which may differ from the original message because of extraction or pseudonymization. The estimates are descriptive and may reflect reporting bias or related campaigns.
 
+## Comparison with Multinomial Naive Bayes
+
+We fit the repository's existing Multinomial Naive Bayes pipeline on deduplicated UCI and used its default prediction rule on the same IMC cohort.
+
+| Released text length | Logistic Regression flagged | Naive Bayes flagged |
+|---|---:|---:|
+| Up to 80 | 57/1,792 (3.18%) | 15/1,792 (0.84%) |
+| 81–160 | 566/9,821 (5.76%) | 32/9,821 (0.33%) |
+| 161+ | 545/4,356 (12.51%) | 9/4,356 (0.21%) |
+
+Naive Bayes flagged fewer reports in every band than Logistic Regression. Its short-band share exceeded its medium-band share, reversing the ordering observed for Logistic Regression. This shows that the direction of the IMC length pattern depends on the fitted classifier and its default decision rule. The baseline flagged only 56 reports in total. The positive-only cohort leaves false-alarm rates unavailable for both models.
+
 ## Sensitivity to internal deduplication
 
 ### Length cutoff sensitivity

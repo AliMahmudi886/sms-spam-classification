@@ -31,6 +31,14 @@ def main(path):
     prediction = pd.Series(model.named_steps["classifier"].predict(features), index=text.index)
     has_features = pd.Series(features.getnnz(axis=1) > 0, index=text.index)
     lengths = text.str.len()
+    baseline = make_models()["Multinomial Naive Bayes"].fit(train.text, train.label)
+    baseline_flagged = pd.Series(baseline.predict(text), index=text.index).eq("spam")
+    print("Naive Bayes (flagged, total), exact deduplication:")
+    for band, lower, upper in BANDS:
+        mask = lengths.ge(lower)
+        if upper is not None:
+            mask &= lengths.le(upper)
+        print(band, int(baseline_flagged[mask].sum()), int(mask.sum()))
     flagged = prediction.eq("spam")
     medium_limit = BANDS[1][2]
     print("Length cutoff sensitivity (short flagged/total, medium flagged/total):")
