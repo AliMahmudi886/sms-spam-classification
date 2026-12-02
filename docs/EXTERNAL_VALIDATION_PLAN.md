@@ -11,6 +11,10 @@ The UCI analysis found lower spam recall on short messages for all three methods
 
 ## Evaluation
 
+### SpamHunter eligibility follow-up
+
+The [SpamHunter paper](https://arxiv.org/abs/2204.01233) documents collecting spam reports from Twitter and extracting text from screenshots. The authors report 9,149 English spam messages. That is a corpus-level count. Eligible English support in the released files, lengths after cleanup, and overlap with UCI remain unmeasured. The [pinned dataset repository](https://github.com/opmusic/SpamHunter_dataset/tree/ee548cc9bb16629c764acc9d42d0f06d1cd51ae8) has no license file in its tree, and the repository API returned no license metadata. The documented release centers on reported spam and does not establish a matched legitimate control cohort. The collection is therefore an unresolved positive-class lead. Explicit data terms and an appropriate legitimate cohort would be needed for the planned two-class evaluation.
+
 ### Independent dataset screen (2026-12-02)
 
 The target remains approximately 100 eligible spam messages in each of the two primary length bands after UCI overlap filtering, with legitimate messages for measuring false alarms.
