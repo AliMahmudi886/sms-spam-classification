@@ -14,6 +14,20 @@ This positive-class transfer check measures how often a spam classifier flags re
 
 ## Sensitivity to internal deduplication
 
+### Coverage of the fitted TF-IDF vocabulary
+
+On the exactly deduplicated cohort, we counted nonzero TF-IDF features using the vectorizer fitted on UCI. All 50 zero-feature texts received the ham label.
+
+| Released text length | Zero-feature texts | Flagged among texts with features |
+|---|---:|---:|
+| Up to 80 | 40 / 1,792 (2.23%) | 57 / 1,752 (3.25%) |
+| 81–160 | 7 / 9,821 (0.07%) | 566 / 9,814 (5.77%) |
+| 161+ | 3 / 4,356 (0.07%) | 545 / 4,353 (12.52%) |
+
+With zero-feature texts excluded, the short-to-medium gap was 2.51 percentage points, compared with 2.58 points in the full cohort. The gap therefore persists among messages with at least one recognized feature. This check measures feature presence only. It leaves open how feature identity, model weights, or campaign composition affect the predictions.
+
+### Normalized text matches
+
 We repeated the analysis after grouping texts by NFKC normalization, case folding, and collapsed whitespace. We retained the first row in release order for each group and used that row's original text and length. This removed 439 additional rows and left 15,530 texts.
 
 | Released text length | Predicted spam / retained | Flagged share |

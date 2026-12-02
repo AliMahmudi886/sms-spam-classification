@@ -96,6 +96,8 @@ Cells show the number flagged by Logistic Regression divided by the number of po
 
 In a sensitivity analysis on IMC, internal deduplication by normalized text removed 439 additional rows. The flagged share remained lower for short than medium reports (56/1,772 versus 557/9,511). [Deduplication procedure and results](../reports/IMC25_SMISHING_TRANSFER.md#sensitivity-to-internal-deduplication)
 
+On the exactly deduplicated IMC cohort, 40 short and 7 medium reports had no nonzero TF-IDF features under the UCI vocabulary. After excluding such reports, the flagged shares were 3.25% and 5.77%, respectively. The short-to-medium gap persisted among reports with at least one recognized feature. [Feature coverage by length](../reports/IMC25_SMISHING_TRANSFER.md#coverage-of-the-fitted-tf-idf-vocabulary)
+
 ## 5. Discussion
 
 The IMC release provides many short and medium reported smishing examples. The classifier flagged fewer than 6% in each of those length bands, indicating limited transfer from UCI spam labels to this reporting population. Comparison with Mendeley is descriptive because the releases use different labels and selection procedures. The IMC release contains no legitimate control group, so it leaves false-alarm rates, precision, and binary F1 unanswered. Shared templates or campaigns can also affect the apparent support in individual bands.

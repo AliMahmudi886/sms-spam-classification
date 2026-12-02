@@ -26,7 +26,9 @@ def main(path):
           len(english), len(text), int(exact.sum()), int(overlap.sum()))
     text = text[~overlap]
     model = make_models()["Logistic Regression"].fit(train.text, train.label)
-    prediction = pd.Series(model.predict(text), index=text.index)
+    features = model.named_steps["tfidf"].transform(text)
+    prediction = pd.Series(model.named_steps["classifier"].predict(features), index=text.index)
+    has_features = pd.Series(features.getnnz(axis=1) > 0, index=text.index)
     lengths = text.str.len()
     first_normalized = ~text.map(normalize).duplicated()
     for label, included in (
@@ -39,6 +41,13 @@ def main(path):
             if upper is not None:
                 mask &= lengths.le(upper)
             print(band, int(prediction[mask].eq("spam").sum()), int(mask.sum()))
+            if label == "Exact deduplication":
+                covered = mask & has_features
+                empty = mask & ~has_features
+                print("  With features (flagged, total):",
+                      int(prediction[covered].eq("spam").sum()), int(covered.sum()))
+                print("  Without features (flagged, total):",
+                      int(prediction[empty].eq("spam").sum()), int(empty.sum()))
 
 
 if __name__ == "__main__":
