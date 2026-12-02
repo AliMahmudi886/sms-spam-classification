@@ -80,7 +80,13 @@ The three methods jointly missed 26 of the 47 short spam messages (55.3%). Eithe
 
 We evaluated the UCI-trained Logistic Regression pipeline on the ham and spam classes of Mishra and Soni's Mendeley V1 release. We excluded smishing, removed exact internal duplicates, and excluded 4,362 messages that matched UCI after Unicode, case, and whitespace normalization. This included 4,243 exact matches. Of the 961 retained messages, the model detected 1 of 7 short spam messages (14.3%), 102 of 202 medium-length spam messages (50.5%), and 2 of 16 long spam messages (12.5%). It flagged none of the 736 retained ham messages. The short-message result is based on seven positive examples, and shared source and campaign provenance remain unresolved. [Data record, confusion counts, and reproduction command](../reports/EXTERNAL_LENGTH_ERRORS.md)
 
+### 4.3 Transfer to reported smishing
+
+We applied the UCI-trained Logistic Regression pipeline to the English original-text subset of the IMC 2025 release of public smishing reports. After removing blank texts and exact internal duplicates, 15,969 texts remained. None matched UCI exactly or after Unicode NFKC normalization, case folding, and whitespace collapse. The classifier flagged 57 of 1,792 short reports (3.2%), 566 of 9,821 medium reports (5.8%), and 545 of 4,356 long reports (12.5%). These lengths are measured on the released text, which may differ from the original message. [Source, exclusions, and reproduction command](../reports/IMC25_SMISHING_TRANSFER.md)
+
 ## 5. Discussion
+
+The IMC release provides many short and medium reported smishing examples. The classifier flagged fewer than 6% in each of those length bands, indicating limited transfer from UCI spam labels to this reporting population. Comparison with Mendeley is descriptive because the releases use different labels and selection procedures. The IMC release contains no legitimate control group, so it leaves false-alarm rates, precision, and binary F1 unanswered. Shared templates or campaigns can also affect the apparent support in individual bands.
 
 For short messages, flagging a message when any of the three methods predicted spam increased recall from 29.8% (14/47) to 44.7% (21/47). False positives increased from 1 to 54 among 3,143 ham messages, and precision fell from 93.3% to 28.0%. The seven additional detections came with 53 additional false alarms. This exploratory comparison was prompted by the observed overlap and reused the same validation predictions, so its estimates apply to this corpus and require independent validation. [Supplementary results](../reports/LENGTH_ERRORS.md#shared-errors-on-short-spam)
 

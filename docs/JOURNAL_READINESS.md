@@ -4,6 +4,8 @@
 
 ## Current progress assessment
 
+The [IMC 2025 transfer check](../reports/IMC25_SMISHING_TRANSFER.md) adds evidence from 15,969 distinct English smishing reports with no exact or normalized UCI text matches. The evaluation describes the share flagged by the UCI spam classifier. A legitimate control cohort and a suitable independent spam-versus-ham benchmark remain necessary for the primary validation.
+
 The manuscript is approximately **80% complete as a draft**, up from 70%, after integrating the Mendeley transfer check. **Journal readiness is approximately 30%**, up from 20%, because the study now has a measured transfer check with a reproducible overlap audit. These are editorial milestone estimates.
 
 The Mendeley analysis excluded 4,362 normalized matches to UCI and retained 961 messages. The UCI-trained model detected 1 of 7 short spam messages and 102 of 202 medium-length spam messages. The short-band estimate is imprecise, and matching text alone cannot establish source or campaign independence. [Transfer results](../reports/EXTERNAL_LENGTH_ERRORS.md)
