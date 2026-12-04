@@ -53,6 +53,7 @@ def band_summary(group, band):
     repeats = int(stats["size"].gt(1).sum())
     mean = group.difference.mean()
     print(f"{band}: n={n}, campaigns={k}, repeated campaigns={repeats}")
+    print(f"  Largest campaign share: {stats['size'].max() / n:.2%}")
     print(f"  NB only={int(group.difference.eq(1).sum())}, "
           f"LR only={int(group.difference.eq(-1).sum())}, "
           f"discordance={group.difference.ne(0).mean():.2%}, NB minus LR={100 * mean:.2f} pp")
@@ -72,11 +73,36 @@ def band_summary(group, band):
     return stats, mean, repeats
 
 
+def report_campaign_sensitivity(summaries, contrast):
+    """Recompute the contrast after removing each campaign from both bands."""
+    short_stats, medium_stats = (summary[0] for summary in summaries)
+    campaigns = short_stats.index.union(medium_stats.index)
+    shared = len(short_stats.index.intersection(medium_stats.index))
+    print(f"Campaigns shared by both bands: {shared} of {len(campaigns)} unique")
+
+    omitted_means = []
+    for stats, mean, _ in summaries:
+        remaining = stats["size"].sum() - stats["size"]
+        remaining_sum = stats["sum"].sum() - stats["sum"]
+        omitted_mean = remaining_sum / remaining.where(remaining > 0)
+        omitted_means.append(omitted_mean.reindex(campaigns, fill_value=mean))
+
+    sensitivities = (omitted_means[0] - omitted_means[1]).dropna()
+    print(f"Leave-one-campaign-out contrasts available: {len(sensitivities)} of {len(campaigns)}")
+    if not sensitivities.empty:
+        print(f"  Contrast range: [{100 * sensitivities.min():.2f}, "
+              f"{100 * sensitivities.max():.2f}] pp")
+        print(f"  Largest absolute change from full contrast: "
+              f"{100 * (sensitivities - contrast).abs().max():.2f} pp")
+
+
 def report_contrast(short, medium):
     cohorts = (short, medium)
     summaries = [band_summary(group, band) for group, band in zip(cohorts, ("Short", "Medium"))]
     means = [summary[1] for summary in summaries]
-    print(f"Short-minus-medium paired contrast: {100 * (means[0] - means[1]):.2f} pp")
+    contrast = means[0] - means[1]
+    print(f"Short-minus-medium paired contrast: {100 * contrast:.2f} pp")
+    report_campaign_sensitivity(summaries, contrast)
     if any(not has_campaign_support(len(stats), repeats)
            for stats, _, repeats in summaries):
         print("Cluster interval and sample update unavailable: insufficient campaign support.")
@@ -88,12 +114,20 @@ def report_contrast(short, medium):
     joint = pd.concat(contributions, axis=1).fillna(0)
     k = len(joint)
     half_width, cluster_variance = campaign_half_width((joint.iloc[:, 0] - joint.iloc[:, 1]).to_numpy())
+    cross_covariance = k / (k - 1) * (joint.iloc[:, 0] * joint.iloc[:, 1]).sum()
+    variance_without_covariance = k / (k - 1) * joint.pow(2).to_numpy().sum()
+    print(f"Cross-band campaign covariance: {10_000 * cross_covariance:+.4f} pp squared")
+    if variance_without_covariance > 0:
+        variance_change = (cluster_variance - variance_without_covariance) / variance_without_covariance
+        if cross_covariance == 0:
+            variance_change = 0.0
+        print(f"  Change in contrast variance from retaining covariance: {variance_change:+.2%}")
+    else:
+        print("  Relative variance change unavailable: zero marginal campaign variance.")
     independent_variance = sum(group.difference.var(ddof=1) / len(group) for group in cohorts)
-    print("Campaigns shared by both bands:", len(contributions[0].index.intersection(contributions[1].index)))
     if cluster_variance <= 0 or independent_variance <= 0:
         print("Cluster interval and sample update unavailable: degenerate variance.")
         return
-    contrast = means[0] - means[1]
     print(f"Approximate campaign-cluster 95% interval: "
           f"[{100 * (contrast - half_width):.2f}, {100 * (contrast + half_width):.2f}] pp")
     design_effect = cluster_variance / independent_variance

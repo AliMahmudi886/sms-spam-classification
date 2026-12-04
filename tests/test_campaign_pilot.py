@@ -11,17 +11,18 @@ import pandas as pd
 from scripts.audit_campaign_pilot import load_pilot, report_contrast
 
 
-def cohort(values):
+def cohort(values, prefix="synthetic"):
     return pd.DataFrame(
-        [(f"synthetic-{i}", outcome) for i, outcomes in enumerate(values) for outcome in outcomes],
+        [(f"{prefix}-{i}", outcome) for i, outcomes in enumerate(values) for outcome in outcomes],
         columns=["campaign_id", "difference"],
     )
 
 
-def summarize(short, medium):
+def summarize(short, medium, *, shared=True):
     output = StringIO()
     with redirect_stdout(output):
-        report_contrast(cohort(short), cohort(medium))
+        medium_prefix = "synthetic" if shared else "medium"
+        report_contrast(cohort(short), cohort(medium, medium_prefix))
     return output.getvalue()
 
 
@@ -36,9 +37,39 @@ class CampaignPilotTest(unittest.TestCase):
         self.assertEqual(result.count("ICC=1.0000"), 2)
         self.assertIn("Short-minus-medium paired contrast: 75.00 pp", result)
         self.assertIn("Campaigns shared by both bands: 20", result)
+        self.assertIn("Cross-band campaign covariance: -65.7895 pp squared", result)
+        self.assertIn("Change in contrast variance from retaining covariance: +57.14%", result)
         self.assertIn("[35.19, 114.81] pp", result)
         self.assertIn("clustered / independent): 3.226", result)
         self.assertIn("1060 positives", result)
+
+    def test_positive_covariance_reduces_contrast_variance(self):
+        # Equal sizes reduce the covariance estimate to the campaign sample
+        # covariance divided by 20, or (0.25 - 0.50 * 0.25) / 19.
+        result = summarize([[1, 1]] * 10 + [[0, 0]] * 10,
+                           [[1, 1]] * 5 + [[0, 0]] * 15)
+        self.assertIn("Cross-band campaign covariance: +65.7895 pp squared", result)
+        self.assertIn("Change in contrast variance from retaining covariance: -57.14%", result)
+
+    def test_disjoint_campaigns_have_zero_cross_band_covariance(self):
+        result = summarize([[1, 1]] * 10 + [[0, 0]] * 10,
+                           [[1, 1]] * 5 + [[0, 0]] * 15, shared=False)
+        self.assertIn("Campaigns shared by both bands: 0 of 40 unique", result)
+        self.assertIn("Cross-band campaign covariance: +0.0000 pp squared", result)
+        self.assertIn("Change in contrast variance from retaining covariance: +0.00%", result)
+        self.assertIn("Contrast range: [22.37, 28.95] pp", result)
+        self.assertIn("Largest absolute change from full contrast: 3.95 pp", result)
+
+    def test_campaign_removal_that_empties_a_band_is_not_reported(self):
+        result = summarize([[1, 1, 1]], [[0], [-1]])
+        self.assertIn("Largest campaign share: 100.00%", result)
+        self.assertIn("Largest campaign share: 50.00%", result)
+        self.assertIn("Campaigns shared by both bands: 1 of 2 unique", result)
+        self.assertIn("Leave-one-campaign-out contrasts available: 1 of 2", result)
+        self.assertIn("Contrast range: [100.00, 100.00] pp", result)
+        self.assertIn("Largest absolute change from full contrast: 50.00 pp", result)
+        self.assertNotIn("Cross-band campaign covariance:", result)
+        self.assertNotIn("synthetic-", result)
 
     def test_too_few_campaigns(self):
         result = summarize([[1, 1], [0, 0]], [[0, 0], [-1, -1]])
@@ -57,6 +88,7 @@ class CampaignPilotTest(unittest.TestCase):
         result = summarize([[0, 0]] * 20, [[0, 0]] * 20)
         self.assertIn("Short-minus-medium paired contrast: 0.00 pp", result)
         self.assertIn("degenerate variance", result)
+        self.assertIn("Relative variance change unavailable: zero marginal campaign variance.", result)
         self.assertNotIn("ICC=", result)
         self.assertNotIn("95% interval:", result)
         self.assertNotIn("planning target per band:", result)
