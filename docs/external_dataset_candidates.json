@@ -1,0 +1,86 @@
+{
+  "SmishX": {
+    "source": "https://github.com/yizhu-joy/SmishX",
+    "release": "SOUPS 2025 release",
+    "use_terms": "Repository MIT; upstream message terms unresolved",
+    "spam_definition": "Manually relabeled spam",
+    "legitimate_definition": "Manually relabeled legitimate"
+  },
+  "Mishra–Soni V1": {
+    "source": "https://data.mendeley.com/datasets/f45bkkt8pr/1",
+    "release": "V1",
+    "artifact_id": "Official V1 archive",
+    "sha256": "9bbf3188fdad81495d8e82825648b9b63b53fc86841a3d26c02629990b233cc3",
+    "use_terms": "CC BY 4.0",
+    "use_review": "cleared",
+    "privacy_review": "cleared",
+    "spam_definition": "Publisher spam label; excludes smishing",
+    "legitimate_definition": "Publisher ham label",
+    "post_cleaning_counts": {
+      "short": {
+        "spam": 7,
+        "legitimate": 466
+      },
+      "medium": {
+        "spam": 202,
+        "legitimate": 231
+      }
+    }
+  },
+  "IMC 2025": {
+    "source": "https://github.com/reportsmishing/Smishing-Dataset-IMC25",
+    "release": "a6175560b57387199871e51fbef6bc523d2516b4",
+    "artifact_id": "Pinned author artifact",
+    "use_terms": "CC BY 4.0",
+    "use_review": "cleared",
+    "training_independence_basis": "Public smishing reports collected separately; previous audit found no exact or normalized UCI matches",
+    "spam_definition": "Reported smishing positive class for transfer only",
+    "post_cleaning_counts": {
+      "short": {
+        "spam": 1792,
+        "legitimate": 0
+      },
+      "medium": {
+        "spam": 9821,
+        "legitimate": 0
+      }
+    }
+  },
+  "Nahapetyan et al.": {
+    "source": "https://github.com/wspr-ncsu/sms-phishing",
+    "release": "a4f18cedc9909cbf8234eea3c2028080a1e95cd4",
+    "artifact_id": "Requested recipient-redacted row-level export",
+    "use_terms": "Repository MIT; underlying message rights unresolved",
+    "spam_definition": "Gateway phishing labels for positive-only transfer"
+  },
+  "Super SMS": {
+    "source": "https://github.com/smspamresearch/spstudy",
+    "release": "a0889f36fb59e23a7f853a6932485d93d18b8afc",
+    "artifact_id": "Consolidated release; volunteer-only subset unavailable"
+  },
+  "SpamHunter": {
+    "source": "https://github.com/opmusic/SpamHunter_dataset",
+    "release": "ee548cc9bb16629c764acc9d42d0f06d1cd51ae8",
+    "artifact_id": "Pinned author artifact",
+    "spam_definition": "Public reports of spam extracted from screenshots"
+  },
+  "ChatGPT-Extended SMS": {
+    "source": "https://data.mendeley.com/datasets/kr43v7kdmm/1",
+    "release": "V1",
+    "artifact_id": "Mendeley V1",
+    "use_terms": "CC BY 4.0",
+    "use_review": "cleared"
+  },
+  "Roman Urdu": {
+    "source": "https://zenodo.org/records/21810885",
+    "release": "Zenodo 21810885",
+    "artifact_id": "Zenodo release",
+    "use_terms": "CC BY 4.0",
+    "use_review": "cleared"
+  },
+  "MOZ-Smishing": {
+    "source": "https://huggingface.co/datasets/MOZNLP/MOZ-Smishing",
+    "use_terms": "Dataset card lists CreativeML Open RAIL-M; scope unresolved",
+    "spam_definition": "Portuguese mobile-money smishing"
+  }
+}

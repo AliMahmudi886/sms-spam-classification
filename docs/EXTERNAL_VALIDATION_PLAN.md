@@ -9,6 +9,34 @@ The UCI analysis found lower spam recall on short messages for all three methods
 - Review privacy and permitted handling before accessing message content. Keep raw text and per-message predictions out of the public repository.
 - Remove exact within-corpus duplicates. Check overlap with training data using exact text and a separate comparison normalized by Unicode NFKC, case folding, and collapsed whitespace. Exclude normalized matches in the primary analysis and report excluded counts by class. Treat unresolved template or source overlap as a limitation.
 
+### Offline metadata preflight
+
+Before inspecting any messages or scores, run `python -m scripts.preflight_external_dataset path/to/manifest.json`. Use the [fictional manifest](external_dataset_manifest.synthetic.json) as the field guide. Record the source, release, artifact identifier, and declared SHA-256. Document the terms for the proposed use and enter `cleared` for the use and privacy reviews only after completing them. Record label definitions, the basis for independence from training, the campaign identifier field and how groups are assigned, and provider-reported post-cleaning class counts for the existing short and medium bands. Mark unresolved declarations as `unknown`.
+
+- `blocked` identifies unresolved core metadata, permission or privacy review, or malformed fields.
+- `insufficient_evidence` identifies a candidate with core metadata present but missing class support or campaign information. A positive-only extract may remain a lead for a separate positive-only analysis.
+- `eligible_for_initial_review` indicates that the metadata can proceed to source verification.
+
+The command reads only the local manifest and prints a status and aggregate reasons. It does not verify the declared hash, permissions, source independence, or counts. Before analysis, verify the release and actual hash, audit overlap and label definitions, and assess cohort support and clustering. Manifest counts alone cannot substantiate error rates or campaign generalization.
+
+#### Preflight results for previously reviewed candidates
+
+We ran the same preflight evaluator on [metadata transcribed from the existing project reviews](external_dataset_candidates.json). Missing declarations were left unset. A Git commit identifies a release snapshot but does not supply an archive SHA-256. No corpora were downloaded, opened, or rescored for this pass. All nine candidates returned `blocked` for the proposed independent validation. The reasons below distinguish missing records from known study-design limitations.
+
+| Candidate | Preflight status and decision |
+|---|---|
+| SmishX | **Blocked.** The full release includes UCI-derived material. An independently attributable artifact, its SHA-256, cleared upstream use and privacy reviews, and post-cleaning band counts are missing. |
+| Mishra–Soni V1 | **Blocked.** The prior audit recorded an official matching SHA-256 and retained 7 short and 202 medium spam messages after normalized overlap exclusion. Removing matching texts did not establish source independence, and seven short positives provide limited support. The existing separate-release results remain descriptive. [Audit](../reports/EXTERNAL_LENGTH_ERRORS.md) |
+| IMC 2025 | **Blocked.** No archive SHA-256 or completed privacy review for the proposed use is recorded in this preflight. The prior transfer analysis has 1,792 short and 9,821 medium positive reports, zero legitimate controls, and no released per-message campaign key. It remains a positive-only transfer analysis. [Transfer report](../reports/IMC25_SMISHING_TRANSFER.md) |
+| Nahapetyan et al. | **Blocked.** The proposed recipient-redacted export lacks an artifact hash, cleared terms/privacy, a documented independence basis, and band counts. The existing campaign table does not establish a per-message campaign join. |
+| Super SMS | **Blocked.** Dataset-specific terms, privacy clearance, label-definition evidence, a separately attributable independent cohort, its hash, and band counts are unresolved. |
+| SpamHunter | **Blocked.** Dataset terms, privacy review, independence, artifact hash, and eligible post-cleaning counts are unresolved. The release centers on reported positives. |
+| ChatGPT-Extended SMS | **Blocked.** The release includes the UCI training corpus and generated records. The independent-cohort provenance requirement is unmet; the manifest also lacks a verified label definition for such a cohort, a checksum, privacy clearance, and band counts. |
+| Roman Urdu | **Blocked.** A code-mixed release with template IDs does not establish an independent English campaign cohort. The qualifying label definition, checksum, privacy clearance, and post-cleaning band counts are unresolved. |
+| MOZ-Smishing | **Blocked.** The Portuguese mobile-money corpus is outside the English scope. A pinned qualifying artifact, hash, cleared terms/privacy, independent English provenance, and eligible band counts are unresolved. |
+
+Reproduce the statuses and exact evaluator reasons from the repository root with `python -c "import json; from pathlib import Path; from scripts.preflight_external_dataset import assess; print(json.dumps({name: assess(item) for name, item in json.loads(Path('docs/external_dataset_candidates.json').read_text(encoding='utf-8')).items()}, indent=2))"`.
+
 ## Evaluation
 
 The [IMC 2025 transfer check](../reports/IMC25_SMISHING_TRANSFER.md) measures the share of reported English smishing messages flagged by the UCI classifier. The primary spam-versus-ham validation still requires a suitable legitimate cohort.
