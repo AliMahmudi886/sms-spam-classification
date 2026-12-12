@@ -1,0 +1,18 @@
+{
+  "source": "Fictional research collection for schema demonstration",
+  "release": "synthetic-v1",
+  "artifact_id": "fictional-cohort",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "use_terms": "Fictional metadata only. No underlying message artifact exists.",
+  "use_review": "cleared",
+  "privacy_review": "cleared",
+  "spam_definition": "Fictional unsolicited-message label",
+  "legitimate_definition": "Fictional solicited-message label",
+  "training_independence_basis": "Hypothetical separate intake from the training corpus",
+  "campaign_id_field": "campaign_id",
+  "campaign_assignment_basis": "Hypothetical source-assigned pseudonymous group key",
+  "post_cleaning_counts": {
+    "short": {"spam": 120, "legitimate": 400},
+    "medium": {"spam": 120, "legitimate": 400}
+  }
+}
